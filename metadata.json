@@ -1,0 +1,6 @@
+{
+  "name": "SGG Weihnachtsbasar AR-Navi",
+  "description": "Interaktives 3D-AR-Indoor-Navigationssystem für den Weihnachtsbasar am St.-Gotthard-Gymnasium Niederalteich mit A*-Routing, QR-Checkpoints, 2D-Grundrisskarte und Basar-Verwaltung.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

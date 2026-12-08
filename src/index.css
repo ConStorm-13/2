@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pine-950: #071510;
+    --pine-900: #0d221b;
+    --pine-800: #153328;
+    --pine-700: #1f4739;
+    --gold-400: #f3c969;
+    --gold-500: #dfb043;
+    --crimson-500: #c83232;
+    --cream-50: #f5f2ea;
+    --cream-200: #d6d0c2;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--pine-950);
+    color: var(--cream-50);
+    overscroll-behavior: none;
+  }
+
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom slim scrollbar for dark pine drawers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(13, 34, 27, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(223, 176, 67, 0.35);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(223, 176, 67, 0.55);
+}
+
+/* Animated route dash for 2D SVG map */
+@keyframes routeDashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.route-path-animated {
+  stroke-dasharray: 10 6;
+  animation: routeDashFlow 1.1s linear infinite;
+}
+
+/* Smooth entrance fade-in when a new turn instruction activates */
+@keyframes arrowFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes instructionFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.arrow-fade-in {
+  animation: arrowFadeIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.instruction-fade-in {
+  animation: instructionFadeIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Interactive room hover & keyboard focus feedback on the simplified SVG floor plan */
+.sgg-room-clickable {
+  cursor: pointer;
+  outline: none;
+}
+
+.sgg-room-clickable .sgg-room-body {
+  transition: filter 150ms ease, stroke-width 150ms ease, fill 150ms ease;
+}
+
+.sgg-room-clickable:hover .sgg-room-body,
+.sgg-room-clickable:focus-visible .sgg-room-body {
+  filter: brightness(1.32);
+  stroke: #fde68a;
+  stroke-width: 2.6;
+}
+
+@keyframes selectedRoomRingPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes selectedRoomBeaconPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 0.88;
+  }
+}
+
+.selected-room-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: selectedRoomRingPulse 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.selected-room-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: selectedRoomBeaconPulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-path-animated,
+  .arrow-fade-in,
+  .instruction-fade-in,
+  .selected-room-ring,
+  .selected-room-beacon {
+    animation: none;
+  }
+}
+
+/* Custom range slider for compass & calibration */
+input[type="range"].sgg-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.14);
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].sgg-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f3c969;
+  border: 2px solid #071510;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+input[type="range"].sgg-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f3c969;
+  border: 2px solid #071510;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Print layout for QR-Schilder-Druckmodus */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    position: static !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    max-height: none !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+
+  .qr-print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 2px solid #153328 !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+}

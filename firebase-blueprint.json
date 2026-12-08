@@ -1,0 +1,204 @@
+{
+  "entities": {
+    "BazaarStandDoc": {
+      "title": "BazaarStandDoc",
+      "description": "Ein Weihnachtsbasar-Stand am St.-Gotthard-Gymnasium, der einem Raum im Gebäudegraph zugeordnet ist.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Eindeutige Dokument-ID des Standes"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Anzeigename des Weihnachtsbasar-Standes"
+        },
+        "roomNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "description": "Raumnummer im Schulgebäude (z. B. 195, 238, 159a)"
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Ziel-Knoten-ID im Gebäudegraph (z. B. EG-195, OG-238)"
+        },
+        "floor": {
+          "type": "string",
+          "enum": ["EG", "OG", "DG"],
+          "description": "Stockwerk des Standes"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["essen", "basteln", "buehne", "info"],
+          "description": "Basar-Kategorie"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Kurzbeschreibung des Angebots"
+        },
+        "organizer": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Verantwortliche Klasse, Fachschaft oder Gruppe"
+        },
+        "schedule": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Öffnungs- oder Auftrittszeiten"
+        },
+        "highlight": {
+          "type": "boolean",
+          "description": "Hervorgehobener Basar-Tipp auf der Startseite"
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Sichtbarkeit für alle Basar-Besucher (false = nur für Admins sichtbar)"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID des bearbeitenden Administrators"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-Zeitstempel der Erstellung"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-Zeitstempel der letzten Aktualisierung"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "roomNumber",
+        "nodeId",
+        "floor",
+        "category",
+        "description",
+        "published",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminAccountDoc": {
+      "title": "AdminAccountDoc",
+      "description": "Autorisiertes Administrator-Konto für das Basar-Admin-System (PII-geschützt).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID des Administrators"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Anzeigename des Administrators"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "E-Mail-Adresse des Administrators"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "RBAC-Rolle (fest auf admin begrenzt)"
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID des freischaltenden Administrators"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-Zeitstempel der Freischaltung"
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "addedBy", "createdAt"]
+    },
+    "BazaarMetaDoc": {
+      "title": "BazaarMetaDoc",
+      "description": "Globale Live-Hinweise, Öffnungszeiten und Titel des Weihnachtsbasars.",
+      "type": "object",
+      "properties": {
+        "eventTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Titel der Veranstaltung"
+        },
+        "announcement": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Aktuelle Live-Durchsage oder Hinweis-Banner für Besucher"
+        },
+        "openingHours": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Allgemeine Öffnungszeiten des Basars"
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Ob das Live-Banner für Besucher eingeblendet wird"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID des bearbeitenden Administrators"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-Zeitstempel der letzten Änderung"
+        }
+      },
+      "required": [
+        "eventTitle",
+        "announcement",
+        "openingHours",
+        "published",
+        "updatedBy",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/stands/{standId}": {
+      "schema": { "$ref": "#/entities/BazaarStandDoc" },
+      "description": "Live-Katalog aller Weihnachtsbasar-Stände (veröffentlichte Stände öffentlich lesbar, Bearbeitung nur für verifizierte Admins)."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminAccountDoc" },
+      "description": "RBAC-Verzeichnis freigeschalteter Basar-Administratoren (PII streng auf Eigentümer und Admins begrenzt)."
+    },
+    "/bazaarMeta/{docId}": {
+      "schema": { "$ref": "#/entities/BazaarMetaDoc" },
+      "description": "Zentrale Veranstaltungshinweise und Live-Banner (Dokument /bazaarMeta/config)."
+    }
+  }
+}
